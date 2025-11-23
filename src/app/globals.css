@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Custom components */
+@layer components {
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md border border-gray-200;
+  }
+  
+  .input-field {
+    @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 text-black;
+  }
+}
+
+/* Ensure all input text is black */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+textarea,
+select {
+  color: #000000 !important;
+}
+
+/* Make sure placeholder text is visible but distinguishable */
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important;
+  opacity: 1;
+}
+
+/* Ensure selected text is visible */
+input::selection,
+textarea::selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Make password field dots black */
+input[type="password"] {
+  color: #000000 !important;
+  -webkit-text-security: disc;
+}
+
+/* Ensure password dots are black in all browsers */
+input[type="password"]::-webkit-input-placeholder {
+  color: #9ca3af;
+}
+
+input[type="password"]:-moz-placeholder {
+  color: #9ca3af;
+}
+
+input[type="password"]::-moz-placeholder {
+  color: #9ca3af;
+}
+
+input[type="password"]:-ms-input-placeholder {
+  color: #9ca3af;
+}
+
+/* Additional styling to ensure black text in all states */
+input:focus,
+textarea:focus,
+select:focus {
+  color: #000000 !important;
+}
+
+/* Handle Tailwind's text color utilities that might override */
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-gray-600 {
+  color: #000000 !important;
+}
+
+/* Ensure form controls in specific contexts have black text */
+form input,
+form textarea,
+form select,
+.form-input,
+.form-textarea,
+.form-select {
+  color: #000000 !important;
+}
+
+/* Handle React Select and other custom components */
+.react-select__input,
+.react-select__single-value {
+  color: #000000 !important;
+}
+
+/* Additional comprehensive input styling */
+input[type="text"]:not(:placeholder-shown),
+input[type="email"]:not(:placeholder-shown),
+input[type="password"]:not(:placeholder-shown),
+input[type="number"]:not(:placeholder-shown),
+input[type="tel"]:not(:placeholder-shown),
+input[type="search"]:not(:placeholder-shown),
+input[type="url"]:not(:placeholder-shown),
+input[type="date"]:not(:placeholder-shown),
+input[type="datetime-local"]:not(:placeholder-shown),
+input[type="time"]:not(:placeholder-shown),
+textarea:not(:placeholder-shown),
+select option {
+  color: #000000 !important;
+}
+
+/* Ensure text is black during typing */
+input:focus,
+textarea:focus,
+select:focus {
+  color: #000000 !important;
+}
+
+/* Override any potential utility classes */
+input.text-gray-500,
+input.text-gray-400,
+input.text-gray-600,
+textarea.text-gray-500,
+textarea.text-gray-400,
+textarea.text-gray-600 {
+  color: #000000 !important;
+}

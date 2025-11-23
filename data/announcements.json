@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ann-1761258278998",
+    "title": "RIP RAILA",
+    "content": "<p>we mourn rao</p>",
+    "priority": "medium",
+    "targetGroups": [],
+    "isActive": true,
+    "isPinned": false,
+    "createdAt": "2025-10-23T22:24:38.998Z",
+    "updatedAt": "2025-10-23T22:24:38.998Z",
+    "expiresAt": "2025-10-22T00:00:00.000Z"
+  },
+  {
+    "id": "ann-1",
+    "title": "New Product Categories Available",
+    "content": "<p>We've added over 500 new products in Electronics and Home & Garden categories. Check them out now!</p>",
+    "priority": "medium",
+    "targetGroups": [
+      "all"
+    ],
+    "isActive": true,
+    "isPinned": false,
+    "createdAt": "2025-01-08T10:00:00Z",
+    "updatedAt": "2025-01-08T10:00:00Z",
+    "expiresAt": "2025-02-08T10:00:00Z"
+  },
+  {
+    "id": "ann-3",
+    "title": "Winter Sale - Up to 25% Off",
+    "content": "<p>Special pricing on select items through January 31st. Contact your account manager for details.</p>",
+    "priority": "medium",
+    "targetGroups": [
+      "platinum",
+      "gold",
+      "silver"
+    ],
+    "isActive": true,
+    "isPinned": false,
+    "createdAt": "2025-01-05T10:00:00Z",
+    "updatedAt": "2025-01-05T10:00:00Z",
+    "expiresAt": "2025-01-31T23:59:59Z"
+  }
+]

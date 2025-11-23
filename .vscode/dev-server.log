@@ -1,0 +1,1456 @@
+[STDOUT] 2025-11-22T15:14:49.916Z: 
+> wholesale-online-web@0.1.0 dev
+> next dev -p 3001
+
+[STDOUT] 2025-11-22T15:14:58.353Z:    ▲ Next.js 15.5.4
+[STDOUT] 2025-11-22T15:14:58.354Z:    - Local:        http://localhost:3001
+   - Network:      http://192.168.0.103:3001
+   - Environments: .env.local
+
+ ✓ Starting...
+[STDOUT] 2025-11-22T15:15:15.821Z:  ✓ Ready in 17.7s
+[STDOUT] 2025-11-22T15:15:41.112Z:  ○ Compiling / ...
+[STDOUT] 2025-11-22T15:15:49.981Z:  ✓ Compiled / in 9.4s (873 modules)
+[STDOUT] 2025-11-22T15:15:50.828Z: 🚀 Server starting - initializing backup system...
+[STDOUT] 2025-11-22T15:15:51.737Z:  ✓ Compiled in 1729ms (288 modules)
+[STDOUT] 2025-11-22T15:15:51.779Z:  GET / 200 in 11390ms
+[STDOUT] 2025-11-22T15:15:51.892Z:  ✓ Compiled in 138ms (274 modules)
+[STDOUT] 2025-11-22T15:15:53.314Z:  ○ Compiling /_not-found ...
+[STDOUT] 2025-11-22T15:15:53.829Z: 🔄 Initializing backup system...
+[STDOUT] 2025-11-22T15:15:53.837Z: 🔍 Executing query: SELECT * FROM backup_scheduler_config WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:15:53.864Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.879Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:53.880Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:53.884Z: ✅ Auto-backup was enabled, restarting...
+[STDOUT] 2025-11-22T15:15:53.887Z: 🔍 Executing query: 
+        INSERT INTO backup_scheduler_config (id, is_enabled, interval_minutes, last_started)
+      ...
+[STDOUT] 2025-11-22T15:15:53.903Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.921Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:53.922Z: 🔄 Database connection closed
+💾 Backup scheduler state saved to database
+🎯 Starting automatic backup system...
+
+🚀 ========== AUTOMATIC BACKUP STARTED ==========
+🔍 Executing query: 
+      SELECT id FROM backup_logs 
+      ORDER BY created_at DESC 
+      LIMIT 1 OFFSET 100
+    ...
+[STDOUT] 2025-11-22T15:15:53.925Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.926Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:53.929Z: 🔄 Database connection closed
+🔍 Executing query: DELETE FROM backup_logs WHERE id < ?...
+[STDOUT] 2025-11-22T15:15:53.930Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.937Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:53.939Z: 🔄 Database connection closed
+🧹 Cleaned up 1 old backup log entries
+🔍 Executing query: 
+      DELETE FROM sessions 
+      WHERE expires_at < NOW()
+    ...
+[STDOUT] 2025-11-22T15:15:53.939Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.940Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:53.945Z: 🔄 Database connection closed
+🔍 Executing query: INSERT INTO backup_logs (backup_type, status, file_name, backup_path) VALUES (?, ?, ?, ?)...
+[STDOUT] 2025-11-22T15:15:53.945Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.954Z: ✅ Query executed successfully, rows: N/A
+🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:53.955Z: 🔄 Starting database backup: wholesale_db_backup_2025-11-22_18-15-53.sql
+🔍 Executing query: SHOW TABLES...
+[STDOUT] 2025-11-22T15:15:53.957Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.960Z: ✅ Query executed successfully, rows: 36
+[STDOUT] 2025-11-22T15:15:53.962Z: 🔄 Database connection closed
+📊 Found 36 tables to backup
+  ├─ Backing up table: announcements
+🔍 Executing query: SHOW CREATE TABLE `announcements`...
+[STDOUT] 2025-11-22T15:15:53.963Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.973Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:53.975Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `announcements`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.977Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:53.990Z: 🔄 Database connection closed
+  ├─ Backing up table: backup_clients
+🔍 Executing query: SHOW CREATE TABLE `backup_clients`...
+[STDOUT] 2025-11-22T15:15:53.992Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_clients`...
+[STDOUT] 2025-11-22T15:15:53.993Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:53.994Z: ✅ Query executed successfully, rows: 5
+[STDOUT] 2025-11-22T15:15:54.005Z: 🔄 Database connection closed
+  ├─ Backing up table: backup_logs
+🔍 Executing query: SHOW CREATE TABLE `backup_logs`...
+[STDOUT] 2025-11-22T15:15:54.007Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_logs`...
+[STDOUT] 2025-11-22T15:15:54.008Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.010Z: ✅ Query executed successfully, rows: 102
+[STDOUT] 2025-11-22T15:15:54.012Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:54.013Z:   ├─ Backing up table: backup_scheduler_config
+🔍 Executing query: SHOW CREATE TABLE `backup_scheduler_config`...
+[STDOUT] 2025-11-22T15:15:54.014Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.020Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.027Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_scheduler_config`...
+[STDOUT] 2025-11-22T15:15:54.029Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: carts
+🔍 Executing query: SHOW CREATE TABLE `carts`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `carts`...
+[STDOUT] 2025-11-22T15:15:54.031Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: categories
+🔍 Executing query: SHOW CREATE TABLE `categories`...
+[STDOUT] 2025-11-22T15:15:54.042Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.043Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.044Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `categories`...
+[STDOUT] 2025-11-22T15:15:54.054Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.059Z: ✅ Query executed successfully, rows: 10
+🔄 Database connection closed
+  ├─ Backing up table: cloud_backup_config
+🔍 Executing query: SHOW CREATE TABLE `cloud_backup_config`...
+[STDOUT] 2025-11-22T15:15:54.062Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `cloud_backup_config`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.072Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: companies
+🔍 Executing query: SHOW CREATE TABLE `companies`...
+[STDOUT] 2025-11-22T15:15:54.073Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `companies`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.074Z: ✅ Query executed successfully, rows: 4
+[STDOUT] 2025-11-22T15:15:54.075Z: 🔄 Database connection closed
+  ├─ Backing up table: company_addresses
+🔍 Executing query: SHOW CREATE TABLE `company_addresses`...
+[STDOUT] 2025-11-22T15:15:54.077Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.079Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.087Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_addresses`...
+[STDOUT] 2025-11-22T15:15:54.096Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: company_documents
+🔍 Executing query: SHOW CREATE TABLE `company_documents`...
+[STDOUT] 2025-11-22T15:15:54.106Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_documents`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: company_settings
+🔍 Executing query: SHOW CREATE TABLE `company_settings`...
+[STDOUT] 2025-11-22T15:15:54.107Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_settings`...
+[STDOUT] 2025-11-22T15:15:54.130Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.136Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: leave_balances
+🔍 Executing query: SHOW CREATE TABLE `leave_balances`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.138Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_balances`...
+[STDOUT] 2025-11-22T15:15:54.139Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.144Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:15:54.157Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_notifications
+🔍 Executing query: SHOW CREATE TABLE `leave_notifications`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.160Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_notifications`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: leave_requests
+🔍 Executing query: SHOW CREATE TABLE `leave_requests`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.163Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_requests`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.173Z: ✅ Query executed successfully, rows: 3
+🔄 Database connection closed
+  ├─ Backing up table: leave_types
+🔍 Executing query: SHOW CREATE TABLE `leave_types`...
+[STDOUT] 2025-11-22T15:15:54.175Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_types`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.186Z: ✅ Query executed successfully, rows: 4
+🔄 Database connection closed
+  ├─ Backing up table: notifications
+🔍 Executing query: SHOW CREATE TABLE `notifications`...
+[STDOUT] 2025-11-22T15:15:54.188Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `notifications`...
+[STDOUT] 2025-11-22T15:15:54.190Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.192Z: ✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: order_items
+🔍 Executing query: SHOW CREATE TABLE `order_items`...
+[STDOUT] 2025-11-22T15:15:54.193Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.195Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `order_items`...
+[STDOUT] 2025-11-22T15:15:54.195Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.197Z: ✅ Query executed successfully, rows: 3
+[STDOUT] 2025-11-22T15:15:54.205Z: 🔄 Database connection closed
+  ├─ Backing up table: order_statuses
+🔍 Executing query: SHOW CREATE TABLE `order_statuses`...
+[STDOUT] 2025-11-22T15:15:54.207Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `order_statuses`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.207Z: ✅ Query executed successfully, rows: 7
+[STDOUT] 2025-11-22T15:15:54.210Z: 🔄 Database connection closed
+  ├─ Backing up table: orders
+🔍 Executing query: SHOW CREATE TABLE `orders`...
+[STDOUT] 2025-11-22T15:15:54.210Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.223Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.226Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `orders`...
+✅ Created database connection
+✅ Query executed successfully, rows: 2
+🔄 Database connection closed
+  ├─ Backing up table: pricing_tiers
+🔍 Executing query: SHOW CREATE TABLE `pricing_tiers`...
+[STDOUT] 2025-11-22T15:15:54.233Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `pricing_tiers`...
+[STDOUT] 2025-11-22T15:15:54.238Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: products
+🔍 Executing query: SHOW CREATE TABLE `products`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.239Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `products`...
+[STDOUT] 2025-11-22T15:15:54.241Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.245Z: ✅ Query executed successfully, rows: 15
+[STDOUT] 2025-11-22T15:15:54.254Z: 🔄 Database connection closed
+  ├─ Backing up table: regions
+🔍 Executing query: SHOW CREATE TABLE `regions`...
+[STDOUT] 2025-11-22T15:15:54.255Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.259Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.262Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `regions`...
+✅ Created database connection
+✅ Query executed successfully, rows: 6
+[STDOUT] 2025-11-22T15:15:54.263Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_announcements
+🔍 Executing query: SHOW CREATE TABLE `sales_announcements`...
+[STDOUT] 2025-11-22T15:15:54.263Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.270Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_announcements`...
+[STDOUT] 2025-11-22T15:15:54.272Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.273Z: ✅ Query executed successfully, rows: 4
+🔄 Database connection closed
+  ├─ Backing up table: sales_report_attachments
+🔍 Executing query: SHOW CREATE TABLE `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:15:54.273Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.274Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.276Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:15:54.277Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.279Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.289Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_report_config
+🔍 Executing query: SHOW CREATE TABLE `sales_report_config`...
+[STDOUT] 2025-11-22T15:15:54.297Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_config`...
+[STDOUT] 2025-11-22T15:15:54.302Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: sales_reports
+🔍 Executing query: SHOW CREATE TABLE `sales_reports`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_reports`...
+[STDOUT] 2025-11-22T15:15:54.305Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.306Z: ✅ Query executed successfully, rows: 5
+🔄 Database connection closed
+  ├─ Backing up table: sales_reps
+🔍 Executing query: SHOW CREATE TABLE `sales_reps`...
+[STDOUT] 2025-11-22T15:15:54.321Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.324Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_reps`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.327Z: ✅ Query executed successfully, rows: 2
+🔄 Database connection closed
+  ├─ Backing up table: sales_targets
+🔍 Executing query: SHOW CREATE TABLE `sales_targets`...
+[STDOUT] 2025-11-22T15:15:54.333Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_targets`...
+[STDOUT] 2025-11-22T15:15:54.338Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: sales_transactions
+🔍 Executing query: SHOW CREATE TABLE `sales_transactions`...
+[STDOUT] 2025-11-22T15:15:54.340Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_transactions`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.341Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:15:54.342Z: 🔄 Database connection closed
+  ├─ Backing up table: saved_carts
+🔍 Executing query: SHOW CREATE TABLE `saved_carts`...
+[STDOUT] 2025-11-22T15:15:54.343Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.345Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.346Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `saved_carts`...
+[STDOUT] 2025-11-22T15:15:54.352Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.355Z: ✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: sessions
+🔍 Executing query: SHOW CREATE TABLE `sessions`...
+[STDOUT] 2025-11-22T15:15:54.356Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sessions`...
+[STDOUT] 2025-11-22T15:15:54.357Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.361Z: ✅ Query executed successfully, rows: 23
+[STDOUT] 2025-11-22T15:15:54.362Z: 🔄 Database connection closed
+  ├─ Backing up table: shopping_lists
+🔍 Executing query: SHOW CREATE TABLE `shopping_lists`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.370Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `shopping_lists`...
+[STDOUT] 2025-11-22T15:15:54.377Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: suggestion_categories
+🔍 Executing query: SHOW CREATE TABLE `suggestion_categories`...
+[STDOUT] 2025-11-22T15:15:54.379Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.390Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:54.397Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestion_categories`...
+✅ Created database connection
+✅ Query executed successfully, rows: 6
+🔄 Database connection closed
+  ├─ Backing up table: suggestions
+🔍 Executing query: SHOW CREATE TABLE `suggestions`...
+[STDOUT] 2025-11-22T15:15:54.409Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestions`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:54.413Z: ✅ Query executed successfully, rows: 2
+🔄 Database connection closed
+  ├─ Backing up table: user_companies
+🔍 Executing query: SHOW CREATE TABLE `user_companies`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `user_companies`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: users
+🔍 Executing query: SHOW CREATE TABLE `users`...
+[STDOUT] 2025-11-22T15:15:54.421Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `users`...
+[STDOUT] 2025-11-22T15:15:54.423Z: ✅ Created database connection
+✅ Query executed successfully, rows: 9
+🔄 Database connection closed
+✅ Database backup completed: wholesale_db_backup_2025-11-22_18-15-53.sql (130.47 KB)
+🗑️ Deleted old backup from project: wholesale_db_backup_2025-11-21_21-35-34.sql
+[STDOUT] 2025-11-22T15:15:54.427Z: 🔍 Executing query: SELECT backup_folder FROM backup_clients WHERE is_active = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:15:54.438Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+⚠️ No active local sync client configured
+🔍 Executing query: SELECT email, password, folder_path FROM cloud_backup_config WHERE provider = ? AND is_active = 1 LI...
+[STDOUT] 2025-11-22T15:15:54.439Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔄 Connecting to MEGA cloud storage...
+[STDOUT] 2025-11-22T15:15:56.356Z:  ✓ Compiled /login in 3.6s (899 modules)
+[STDOUT] 2025-11-22T15:15:56.707Z: 🚀 Server starting - initializing backup system...
+[STDOUT] 2025-11-22T15:15:56.978Z:  GET /logo.png 404 in 4216ms
+[STDERR] 2025-11-22T15:15:59.007Z:  ⨯ The requested resource isn't a valid image for /logo.png received null
+[STDOUT] 2025-11-22T15:15:59.092Z:  GET /api/cart?userId=1 200 in 6368ms
+[STDOUT] 2025-11-22T15:15:59.131Z:  GET /login 200 in 5030ms
+[STDOUT] 2025-11-22T15:15:59.178Z:  GET /api/cart?userId=1 200 in 82ms
+[STDOUT] 2025-11-22T15:15:59.581Z:  ✓ Compiled /api/admin/company-settings in 335ms (901 modules)
+[STDOUT] 2025-11-22T15:15:59.687Z: 🔍 Executing query: SELECT * FROM company_settings WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:15:59.704Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.708Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.711Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:59.712Z:  GET /api/admin/company-settings 200 in 491ms
+[STDOUT] 2025-11-22T15:15:59.714Z: 🔄 Initializing backup system...
+[STDOUT] 2025-11-22T15:15:59.716Z: 🔍 Executing query: SELECT * FROM backup_scheduler_config WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:15:59.721Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.724Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.728Z: 🔄 Database connection closed
+✅ Auto-backup was enabled, restarting...
+🔍 Executing query: 
+        INSERT INTO backup_scheduler_config (id, is_enabled, interval_minutes, last_started)
+      ...
+[STDOUT] 2025-11-22T15:15:59.734Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.745Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:59.746Z: 🔄 Database connection closed
+💾 Backup scheduler state saved to database
+🎯 Starting automatic backup system...
+
+🚀 ========== AUTOMATIC BACKUP STARTED ==========
+[STDOUT] 2025-11-22T15:15:59.747Z: 🔍 Executing query: 
+      SELECT id FROM backup_logs 
+      ORDER BY created_at DESC 
+      LIMIT 1 OFFSET 100
+    ...
+[STDOUT] 2025-11-22T15:15:59.789Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.800Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: DELETE FROM backup_logs WHERE id < ?...
+🔍 Executing query: SELECT * FROM company_settings WHERE id = 1 LIMIT 1...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.821Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+ GET /api/admin/company-settings 200 in 75ms
+[STDOUT] 2025-11-22T15:15:59.828Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:59.847Z: 🔄 Database connection closed
+🧹 Cleaned up 1 old backup log entries
+🔍 Executing query: 
+      DELETE FROM sessions 
+      WHERE expires_at < NOW()
+    ...
+[STDOUT] 2025-11-22T15:15:59.848Z: ✅ Created database connection
+✅ Query executed successfully, rows: N/A
+🔄 Database connection closed
+🔍 Executing query: INSERT INTO backup_logs (backup_type, status, file_name, backup_path) VALUES (?, ?, ?, ?)...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.854Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:15:59.855Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:59.856Z: 🔄 Starting database backup: wholesale_db_backup_2025-11-22_18-15-59.sql
+🔍 Executing query: SHOW TABLES...
+[STDOUT] 2025-11-22T15:15:59.858Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.864Z: ✅ Query executed successfully, rows: 36
+[STDOUT] 2025-11-22T15:15:59.870Z: 🔄 Database connection closed
+📊 Found 36 tables to backup
+  ├─ Backing up table: announcements
+🔍 Executing query: SHOW CREATE TABLE `announcements`...
+[STDOUT] 2025-11-22T15:15:59.871Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `announcements`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.873Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.874Z: 🔄 Database connection closed
+  ├─ Backing up table: backup_clients
+🔍 Executing query: SHOW CREATE TABLE `backup_clients`...
+[STDOUT] 2025-11-22T15:15:59.876Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.877Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.878Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_clients`...
+[STDOUT] 2025-11-22T15:15:59.879Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.884Z: ✅ Query executed successfully, rows: 5
+[STDOUT] 2025-11-22T15:15:59.885Z: 🔄 Database connection closed
+  ├─ Backing up table: backup_logs
+🔍 Executing query: SHOW CREATE TABLE `backup_logs`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.886Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_logs`...
+[STDOUT] 2025-11-22T15:15:59.890Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.891Z: ✅ Query executed successfully, rows: 102
+[STDOUT] 2025-11-22T15:15:59.891Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:15:59.892Z:   ├─ Backing up table: backup_scheduler_config
+[STDOUT] 2025-11-22T15:15:59.892Z: 🔍 Executing query: SHOW CREATE TABLE `backup_scheduler_config`...
+[STDOUT] 2025-11-22T15:15:59.894Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.896Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.897Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_scheduler_config`...
+[STDOUT] 2025-11-22T15:15:59.898Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.900Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.900Z: 🔄 Database connection closed
+  ├─ Backing up table: carts
+🔍 Executing query: SHOW CREATE TABLE `carts`...
+[STDOUT] 2025-11-22T15:15:59.902Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.904Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.904Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `carts`...
+[STDOUT] 2025-11-22T15:15:59.905Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.907Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.912Z: 🔄 Database connection closed
+  ├─ Backing up table: categories
+🔍 Executing query: SHOW CREATE TABLE `categories`...
+[STDOUT] 2025-11-22T15:15:59.916Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.917Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.917Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `categories`...
+[STDOUT] 2025-11-22T15:15:59.919Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.921Z: ✅ Query executed successfully, rows: 10
+[STDOUT] 2025-11-22T15:15:59.922Z: 🔄 Database connection closed
+  ├─ Backing up table: cloud_backup_config
+🔍 Executing query: SHOW CREATE TABLE `cloud_backup_config`...
+[STDOUT] 2025-11-22T15:15:59.924Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.925Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.925Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `cloud_backup_config`...
+[STDOUT] 2025-11-22T15:15:59.927Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.933Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.939Z: 🔄 Database connection closed
+  ├─ Backing up table: companies
+🔍 Executing query: SHOW CREATE TABLE `companies`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `companies`...
+[STDOUT] 2025-11-22T15:15:59.946Z: ✅ Created database connection
+✅ Query executed successfully, rows: 4
+🔄 Database connection closed
+  ├─ Backing up table: company_addresses
+🔍 Executing query: SHOW CREATE TABLE `company_addresses`...
+[STDOUT] 2025-11-22T15:15:59.953Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_addresses`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.954Z: ✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: company_documents
+🔍 Executing query: SHOW CREATE TABLE `company_documents`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_documents`...
+[STDOUT] 2025-11-22T15:15:59.954Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.955Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:15:59.956Z: 🔄 Database connection closed
+  ├─ Backing up table: company_settings
+🔍 Executing query: SHOW CREATE TABLE `company_settings`...
+[STDOUT] 2025-11-22T15:15:59.966Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.967Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_settings`...
+[STDOUT] 2025-11-22T15:15:59.969Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.970Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.970Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_balances
+🔍 Executing query: SHOW CREATE TABLE `leave_balances`...
+[STDOUT] 2025-11-22T15:15:59.972Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.973Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.973Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_balances`...
+[STDOUT] 2025-11-22T15:15:59.975Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.978Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:15:59.978Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_notifications
+🔍 Executing query: SHOW CREATE TABLE `leave_notifications`...
+[STDOUT] 2025-11-22T15:15:59.980Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.980Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.983Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_notifications`...
+[STDOUT] 2025-11-22T15:15:59.984Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.985Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:15:59.988Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_requests
+🔍 Executing query: SHOW CREATE TABLE `leave_requests`...
+[STDOUT] 2025-11-22T15:15:59.989Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:15:59.989Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:15:59.990Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_requests`...
+[STDOUT] 2025-11-22T15:15:59.996Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.001Z: ✅ Query executed successfully, rows: 3
+🔄 Database connection closed
+  ├─ Backing up table: leave_types
+🔍 Executing query: SHOW CREATE TABLE `leave_types`...
+[STDOUT] 2025-11-22T15:16:00.002Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_types`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.003Z: ✅ Query executed successfully, rows: 4
+[STDOUT] 2025-11-22T15:16:00.004Z: 🔄 Database connection closed
+  ├─ Backing up table: notifications
+🔍 Executing query: SHOW CREATE TABLE `notifications`...
+[STDOUT] 2025-11-22T15:16:00.005Z: ✅ Successfully connected to MEGA cloud storage
+[STDOUT] 2025-11-22T15:16:00.007Z: 📂 Account: aniirasystems@gmail.com
+📁 Target folder: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:00.011Z: 📤 Uploading wholesale_db_backup_2025-11-22_18-15-53.sql (130.47 KB) to MEGA...
+📂 Target folder path: /B2B_Backups
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+📁 Backup folder ready, starting upload...
+[STDOUT] 2025-11-22T15:16:00.029Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.037Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.037Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `notifications`...
+[STDOUT] 2025-11-22T15:16:00.039Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.041Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.042Z: 🔄 Database connection closed
+  ├─ Backing up table: order_items
+🔍 Executing query: SHOW CREATE TABLE `order_items`...
+[STDOUT] 2025-11-22T15:16:00.044Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.044Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.045Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `order_items`...
+[STDOUT] 2025-11-22T15:16:00.047Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.051Z: ✅ Query executed successfully, rows: 3
+[STDOUT] 2025-11-22T15:16:00.052Z: 🔄 Database connection closed
+  ├─ Backing up table: order_statuses
+🔍 Executing query: SHOW CREATE TABLE `order_statuses`...
+[STDOUT] 2025-11-22T15:16:00.052Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.053Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.054Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `order_statuses`...
+[STDOUT] 2025-11-22T15:16:00.055Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.058Z: ✅ Query executed successfully, rows: 7
+[STDOUT] 2025-11-22T15:16:00.059Z: 🔄 Database connection closed
+  ├─ Backing up table: orders
+🔍 Executing query: SHOW CREATE TABLE `orders`...
+[STDOUT] 2025-11-22T15:16:00.060Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.061Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.062Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `orders`...
+[STDOUT] 2025-11-22T15:16:00.063Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.068Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:00.070Z: 🔄 Database connection closed
+  ├─ Backing up table: pricing_tiers
+🔍 Executing query: SHOW CREATE TABLE `pricing_tiers`...
+[STDOUT] 2025-11-22T15:16:00.071Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.072Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `pricing_tiers`...
+[STDOUT] 2025-11-22T15:16:00.075Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.076Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.077Z: 🔄 Database connection closed
+  ├─ Backing up table: products
+🔍 Executing query: SHOW CREATE TABLE `products`...
+[STDOUT] 2025-11-22T15:16:00.078Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.079Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.081Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `products`...
+[STDOUT] 2025-11-22T15:16:00.083Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.093Z: ✅ Query executed successfully, rows: 15
+[STDOUT] 2025-11-22T15:16:00.095Z: 🔄 Database connection closed
+  ├─ Backing up table: regions
+🔍 Executing query: SHOW CREATE TABLE `regions`...
+[STDOUT] 2025-11-22T15:16:00.100Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.102Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `regions`...
+[STDOUT] 2025-11-22T15:16:00.103Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.104Z: ✅ Query executed successfully, rows: 6
+[STDOUT] 2025-11-22T15:16:00.105Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_announcements
+🔍 Executing query: SHOW CREATE TABLE `sales_announcements`...
+[STDOUT] 2025-11-22T15:16:00.106Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.109Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.112Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_announcements`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.118Z: ✅ Query executed successfully, rows: 4
+🔄 Database connection closed
+  ├─ Backing up table: sales_report_attachments
+🔍 Executing query: SHOW CREATE TABLE `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:16:00.121Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:16:00.125Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: sales_report_config
+🔍 Executing query: SHOW CREATE TABLE `sales_report_config`...
+[STDOUT] 2025-11-22T15:16:00.127Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_config`...
+[STDOUT] 2025-11-22T15:16:00.127Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.129Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.130Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_reports
+🔍 Executing query: SHOW CREATE TABLE `sales_reports`...
+[STDOUT] 2025-11-22T15:16:00.138Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.138Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_reports`...
+[STDOUT] 2025-11-22T15:16:00.140Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.143Z: ✅ Query executed successfully, rows: 5
+[STDOUT] 2025-11-22T15:16:00.143Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_reps
+🔍 Executing query: SHOW CREATE TABLE `sales_reps`...
+[STDOUT] 2025-11-22T15:16:00.146Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.146Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.147Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_reps`...
+[STDOUT] 2025-11-22T15:16:00.150Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.152Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:00.152Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_targets
+🔍 Executing query: SHOW CREATE TABLE `sales_targets`...
+[STDOUT] 2025-11-22T15:16:00.154Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.155Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.156Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_targets`...
+[STDOUT] 2025-11-22T15:16:00.158Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.160Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.161Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_transactions
+🔍 Executing query: SHOW CREATE TABLE `sales_transactions`...
+[STDOUT] 2025-11-22T15:16:00.162Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.163Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.168Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_transactions`...
+[STDOUT] 2025-11-22T15:16:00.170Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.174Z: ✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: saved_carts
+🔍 Executing query: SHOW CREATE TABLE `saved_carts`...
+[STDOUT] 2025-11-22T15:16:00.177Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `saved_carts`...
+[STDOUT] 2025-11-22T15:16:00.177Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.185Z: ✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: sessions
+🔍 Executing query: SHOW CREATE TABLE `sessions`...
+[STDOUT] 2025-11-22T15:16:00.186Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sessions`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.187Z: ✅ Query executed successfully, rows: 23
+[STDOUT] 2025-11-22T15:16:00.188Z: 🔄 Database connection closed
+  ├─ Backing up table: shopping_lists
+🔍 Executing query: SHOW CREATE TABLE `shopping_lists`...
+[STDOUT] 2025-11-22T15:16:00.193Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.196Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `shopping_lists`...
+[STDOUT] 2025-11-22T15:16:00.199Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.201Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.202Z: 🔄 Database connection closed
+  ├─ Backing up table: suggestion_categories
+🔍 Executing query: SHOW CREATE TABLE `suggestion_categories`...
+[STDOUT] 2025-11-22T15:16:00.203Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.204Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.205Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestion_categories`...
+[STDOUT] 2025-11-22T15:16:00.207Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.208Z: ✅ Query executed successfully, rows: 6
+[STDOUT] 2025-11-22T15:16:00.209Z: 🔄 Database connection closed
+  ├─ Backing up table: suggestions
+🔍 Executing query: SHOW CREATE TABLE `suggestions`...
+[STDOUT] 2025-11-22T15:16:00.211Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.212Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.212Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestions`...
+[STDOUT] 2025-11-22T15:16:00.216Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.217Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:00.218Z: 🔄 Database connection closed
+  ├─ Backing up table: user_companies
+🔍 Executing query: SHOW CREATE TABLE `user_companies`...
+[STDOUT] 2025-11-22T15:16:00.220Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.220Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.221Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `user_companies`...
+[STDOUT] 2025-11-22T15:16:00.223Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.224Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.225Z: 🔄 Database connection closed
+  ├─ Backing up table: users
+🔍 Executing query: SHOW CREATE TABLE `users`...
+[STDOUT] 2025-11-22T15:16:00.227Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.228Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:00.229Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `users`...
+[STDOUT] 2025-11-22T15:16:00.231Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.233Z: ✅ Query executed successfully, rows: 9
+[STDOUT] 2025-11-22T15:16:00.233Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:00.235Z: ✅ Database backup completed: wholesale_db_backup_2025-11-22_18-15-59.sql (130.35 KB)
+[STDOUT] 2025-11-22T15:16:00.236Z: 🗑️ Deleted old backup from project: wholesale_db_backup_2025-11-22_18-15-53.sql
+[STDOUT] 2025-11-22T15:16:00.237Z: 🔍 Executing query: SELECT backup_folder FROM backup_clients WHERE is_active = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:16:00.247Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:00.250Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:00.260Z: 🔄 Database connection closed
+⚠️ No active local sync client configured
+🔍 Executing query: SELECT email, password, folder_path FROM cloud_backup_config WHERE provider = ? AND is_active = 1 LI...
+[STDOUT] 2025-11-22T15:16:00.261Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔄 Connecting to MEGA cloud storage...
+[STDOUT] 2025-11-22T15:16:02.843Z: ✅ Successfully uploaded wholesale_db_backup_2025-11-22_18-15-53.sql to MEGA
+📍 Location: /B2B_Backups/wholesale_db_backup_2025-11-22_18-15-53.sql
+[STDOUT] 2025-11-22T15:16:02.843Z: ✅ Backup uploaded to MEGA: wholesale_db_backup_2025-11-22_18-15-53.sql
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:02.976Z: ✅ Successfully connected to MEGA cloud storage
+[STDOUT] 2025-11-22T15:16:02.978Z: 📂 Account: aniirasystems@gmail.com
+📁 Target folder: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:02.980Z: 📤 Uploading wholesale_db_backup_2025-11-22_18-15-59.sql (130.35 KB) to MEGA...
+📂 Target folder path: /B2B_Backups
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+📁 Backup folder ready, starting upload...
+[STDOUT] 2025-11-22T15:16:03.060Z: 🗑️ Deleted old backup: wholesale_db_backup_2025-11-22_18-12-24.sql
+[STDOUT] 2025-11-22T15:16:03.065Z: 🗑️ Deleted 1 old backup(s) from MEGA to save space
+🔍 Executing query: UPDATE backup_logs 
+       SET status = ?, file_name = ?, backup_path = ?, file_size = ?, duration_m...
+✅ Created database connection
+✅ Query executed successfully, rows: N/A
+🔄 Database connection closed
+✅ ========== AUTOMATIC BACKUP COMPLETED (WITH CLOUD) ==========
+
+✅ Automatic backup started (every 5 minutes)
+✅ Automatic backup restarted (every 5 minutes)
+[STDOUT] 2025-11-22T15:16:05.361Z: ✅ Successfully uploaded wholesale_db_backup_2025-11-22_18-15-59.sql to MEGA
+[STDOUT] 2025-11-22T15:16:05.362Z: 📍 Location: /B2B_Backups/wholesale_db_backup_2025-11-22_18-15-59.sql
+✅ Backup uploaded to MEGA: wholesale_db_backup_2025-11-22_18-15-59.sql
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:05.363Z: 📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:05.626Z: 🗑️ Deleted old backup: wholesale_db_backup_2025-11-22_18-12-24.sql
+[STDOUT] 2025-11-22T15:16:05.628Z: 🗑️ Deleted 1 old backup(s) from MEGA to save space
+🔍 Executing query: UPDATE backup_logs 
+       SET status = ?, file_name = ?, backup_path = ?, file_size = ?, duration_m...
+[STDOUT] 2025-11-22T15:16:05.628Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:05.640Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:16:05.641Z: 🔄 Database connection closed
+✅ ========== AUTOMATIC BACKUP COMPLETED (WITH CLOUD) ==========
+
+✅ Automatic backup started (every 5 minutes)
+✅ Automatic backup restarted (every 5 minutes)
+[STDOUT] 2025-11-22T15:16:27.923Z:  ○ Compiling /api/login ...
+[STDOUT] 2025-11-22T15:16:28.960Z:  ✓ Compiled /api/login in 1549ms (979 modules)
+[STDOUT] 2025-11-22T15:16:29.204Z: 🔍 Executing query: SELECT * FROM users WHERE email = ?...
+[STDOUT] 2025-11-22T15:16:29.227Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:29.232Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:29.233Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:29.383Z:  POST /api/login 200 in 1997ms
+[STDOUT] 2025-11-22T15:16:29.913Z:  ○ Compiling /admin ...
+[STDOUT] 2025-11-22T15:16:30.456Z:  ✓ Compiled /admin in 1055ms (1192 modules)
+[STDOUT] 2025-11-22T15:16:30.753Z: 🚀 Server starting - initializing backup system...
+[STDOUT] 2025-11-22T15:16:30.774Z:  GET /admin 200 in 1387ms
+[STDOUT] 2025-11-22T15:16:32.011Z:  ✓ Compiled /api/admin/pending-approvals in 503ms (1194 modules)
+[STDOUT] 2025-11-22T15:16:32.085Z:  GET /api/admin/pending-approvals 200 in 595ms
+[STDOUT] 2025-11-22T15:16:33.767Z: 🔄 Initializing backup system...
+[STDOUT] 2025-11-22T15:16:33.768Z: 🔍 Executing query: SELECT * FROM backup_scheduler_config WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:16:33.777Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.781Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.781Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.783Z: ✅ Auto-backup was enabled, restarting...
+[STDOUT] 2025-11-22T15:16:33.787Z: 🔍 Executing query: 
+        INSERT INTO backup_scheduler_config (id, is_enabled, interval_minutes, last_started)
+      ...
+[STDOUT] 2025-11-22T15:16:33.788Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.796Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:16:33.798Z: 🔄 Database connection closed
+💾 Backup scheduler state saved to database
+🎯 Starting automatic backup system...
+
+🚀 ========== AUTOMATIC BACKUP STARTED ==========
+🔍 Executing query: 
+      SELECT id FROM backup_logs 
+      ORDER BY created_at DESC 
+      LIMIT 1 OFFSET 100
+    ...
+[STDOUT] 2025-11-22T15:16:33.804Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.805Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: DELETE FROM backup_logs WHERE id < ?...
+[STDOUT] 2025-11-22T15:16:33.807Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.814Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:16:33.814Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.814Z: 🧹 Cleaned up 1 old backup log entries
+[STDOUT] 2025-11-22T15:16:33.816Z: 🔍 Executing query: 
+      DELETE FROM sessions 
+      WHERE expires_at < NOW()
+    ...
+[STDOUT] 2025-11-22T15:16:33.819Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.820Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:16:33.821Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.821Z: 🔍 Executing query: INSERT INTO backup_logs (backup_type, status, file_name, backup_path) VALUES (?, ?, ?, ?)...
+[STDOUT] 2025-11-22T15:16:33.825Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.837Z: ✅ Query executed successfully, rows: N/A
+🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.838Z: 🔄 Starting database backup: wholesale_db_backup_2025-11-22_18-16-33.sql
+🔍 Executing query: SHOW TABLES...
+[STDOUT] 2025-11-22T15:16:33.840Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.846Z: ✅ Query executed successfully, rows: 36
+[STDOUT] 2025-11-22T15:16:33.846Z: 🔄 Database connection closed
+📊 Found 36 tables to backup
+  ├─ Backing up table: announcements
+🔍 Executing query: SHOW CREATE TABLE `announcements`...
+[STDOUT] 2025-11-22T15:16:33.855Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.857Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.857Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.859Z: 🔍 Executing query: SELECT * FROM `announcements`...
+[STDOUT] 2025-11-22T15:16:33.864Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.867Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.868Z:   ├─ Backing up table: backup_clients
+🔍 Executing query: SHOW CREATE TABLE `backup_clients`...
+[STDOUT] 2025-11-22T15:16:33.871Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.872Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.873Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.873Z: 🔍 Executing query: SELECT * FROM `backup_clients`...
+[STDOUT] 2025-11-22T15:16:33.876Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.879Z: ✅ Query executed successfully, rows: 5
+[STDOUT] 2025-11-22T15:16:33.879Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.879Z:   ├─ Backing up table: backup_logs
+[STDOUT] 2025-11-22T15:16:33.880Z: 🔍 Executing query: SHOW CREATE TABLE `backup_logs`...
+[STDOUT] 2025-11-22T15:16:33.884Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.886Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.887Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `backup_logs`...
+[STDOUT] 2025-11-22T15:16:33.891Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.895Z: ✅ Query executed successfully, rows: 102
+[STDOUT] 2025-11-22T15:16:33.900Z: 🔄 Database connection closed
+  ├─ Backing up table: backup_scheduler_config
+[STDOUT] 2025-11-22T15:16:33.901Z: 🔍 Executing query: SHOW CREATE TABLE `backup_scheduler_config`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.901Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.902Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.903Z: 🔍 Executing query: SELECT * FROM `backup_scheduler_config`...
+[STDOUT] 2025-11-22T15:16:33.921Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.925Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+  ├─ Backing up table: carts
+🔍 Executing query: SHOW CREATE TABLE `carts`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.926Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `carts`...
+[STDOUT] 2025-11-22T15:16:33.928Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.929Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.930Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.931Z:   ├─ Backing up table: categories
+🔍 Executing query: SHOW CREATE TABLE `categories`...
+[STDOUT] 2025-11-22T15:16:33.935Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.936Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.940Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `categories`...
+[STDOUT] 2025-11-22T15:16:33.942Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.943Z: ✅ Query executed successfully, rows: 10
+[STDOUT] 2025-11-22T15:16:33.944Z: 🔄 Database connection closed
+  ├─ Backing up table: cloud_backup_config
+[STDOUT] 2025-11-22T15:16:33.944Z: 🔍 Executing query: SHOW CREATE TABLE `cloud_backup_config`...
+[STDOUT] 2025-11-22T15:16:33.948Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.951Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.951Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `cloud_backup_config`...
+[STDOUT] 2025-11-22T15:16:33.953Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.956Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.956Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.957Z:   ├─ Backing up table: companies
+🔍 Executing query: SHOW CREATE TABLE `companies`...
+[STDOUT] 2025-11-22T15:16:33.960Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.962Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.962Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:33.963Z: 🔍 Executing query: SELECT * FROM `companies`...
+[STDOUT] 2025-11-22T15:16:33.968Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.971Z: ✅ Query executed successfully, rows: 4
+[STDOUT] 2025-11-22T15:16:33.971Z: 🔄 Database connection closed
+  ├─ Backing up table: company_addresses
+🔍 Executing query: SHOW CREATE TABLE `company_addresses`...
+[STDOUT] 2025-11-22T15:16:33.974Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.976Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:33.977Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_addresses`...
+[STDOUT] 2025-11-22T15:16:33.980Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:33.988Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:33.992Z: 🔄 Database connection closed
+  ├─ Backing up table: company_documents
+🔍 Executing query: SHOW CREATE TABLE `company_documents`...
+[STDOUT] 2025-11-22T15:16:33.995Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.000Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `company_documents`...
+[STDOUT] 2025-11-22T15:16:34.004Z: ✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: company_settings
+[STDOUT] 2025-11-22T15:16:34.005Z: 🔍 Executing query: SHOW CREATE TABLE `company_settings`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.007Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.007Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.008Z: 🔍 Executing query: SELECT * FROM `company_settings`...
+[STDOUT] 2025-11-22T15:16:34.011Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.012Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.013Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.013Z:   ├─ Backing up table: leave_balances
+[STDOUT] 2025-11-22T15:16:34.014Z: 🔍 Executing query: SHOW CREATE TABLE `leave_balances`...
+[STDOUT] 2025-11-22T15:16:34.019Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.022Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_balances`...
+[STDOUT] 2025-11-22T15:16:34.023Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.025Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.025Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_notifications
+[STDOUT] 2025-11-22T15:16:34.026Z: 🔍 Executing query: SHOW CREATE TABLE `leave_notifications`...
+[STDOUT] 2025-11-22T15:16:34.028Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.030Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.030Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.031Z: 🔍 Executing query: SELECT * FROM `leave_notifications`...
+[STDOUT] 2025-11-22T15:16:34.034Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.037Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.037Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_requests
+[STDOUT] 2025-11-22T15:16:34.037Z: 🔍 Executing query: SHOW CREATE TABLE `leave_requests`...
+[STDOUT] 2025-11-22T15:16:34.046Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.047Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.047Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.048Z: 🔍 Executing query: SELECT * FROM `leave_requests`...
+[STDOUT] 2025-11-22T15:16:34.052Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.054Z: ✅ Query executed successfully, rows: 3
+[STDOUT] 2025-11-22T15:16:34.054Z: 🔄 Database connection closed
+  ├─ Backing up table: leave_types
+[STDOUT] 2025-11-22T15:16:34.055Z: 🔍 Executing query: SHOW CREATE TABLE `leave_types`...
+[STDOUT] 2025-11-22T15:16:34.061Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.063Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `leave_types`...
+[STDOUT] 2025-11-22T15:16:34.071Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.075Z: ✅ Query executed successfully, rows: 4
+🔄 Database connection closed
+  ├─ Backing up table: notifications
+🔍 Executing query: SHOW CREATE TABLE `notifications`...
+[STDOUT] 2025-11-22T15:16:34.080Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.080Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `notifications`...
+[STDOUT] 2025-11-22T15:16:34.081Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.085Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.086Z: 🔄 Database connection closed
+  ├─ Backing up table: order_items
+🔍 Executing query: SHOW CREATE TABLE `order_items`...
+[STDOUT] 2025-11-22T15:16:34.087Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.089Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.091Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.092Z: 🔍 Executing query: SELECT * FROM `order_items`...
+[STDOUT] 2025-11-22T15:16:34.093Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.095Z: ✅ Query executed successfully, rows: 3
+[STDOUT] 2025-11-22T15:16:34.095Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.097Z:   ├─ Backing up table: order_statuses
+🔍 Executing query: SHOW CREATE TABLE `order_statuses`...
+[STDOUT] 2025-11-22T15:16:34.101Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.104Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.105Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `order_statuses`...
+[STDOUT] 2025-11-22T15:16:34.107Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.109Z: ✅ Query executed successfully, rows: 7
+[STDOUT] 2025-11-22T15:16:34.110Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.111Z:   ├─ Backing up table: orders
+🔍 Executing query: SHOW CREATE TABLE `orders`...
+[STDOUT] 2025-11-22T15:16:34.119Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.120Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.120Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.121Z: 🔍 Executing query: SELECT * FROM `orders`...
+[STDOUT] 2025-11-22T15:16:34.125Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.126Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:34.127Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.128Z:   ├─ Backing up table: pricing_tiers
+🔍 Executing query: SHOW CREATE TABLE `pricing_tiers`...
+[STDOUT] 2025-11-22T15:16:34.134Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.135Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `pricing_tiers`...
+[STDOUT] 2025-11-22T15:16:34.137Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.138Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.140Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.141Z:   ├─ Backing up table: products
+🔍 Executing query: SHOW CREATE TABLE `products`...
+[STDOUT] 2025-11-22T15:16:34.143Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.144Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.145Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.146Z: 🔍 Executing query: SELECT * FROM `products`...
+[STDOUT] 2025-11-22T15:16:34.153Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.153Z: ✅ Query executed successfully, rows: 15
+[STDOUT] 2025-11-22T15:16:34.155Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.155Z:   ├─ Backing up table: regions
+🔍 Executing query: SHOW CREATE TABLE `regions`...
+[STDOUT] 2025-11-22T15:16:34.158Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.162Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.163Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `regions`...
+[STDOUT] 2025-11-22T15:16:34.170Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.174Z: ✅ Query executed successfully, rows: 6
+🔄 Database connection closed
+  ├─ Backing up table: sales_announcements
+🔍 Executing query: SHOW CREATE TABLE `sales_announcements`...
+[STDOUT] 2025-11-22T15:16:34.176Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.177Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.179Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.179Z: 🔍 Executing query: SELECT * FROM `sales_announcements`...
+[STDOUT] 2025-11-22T15:16:34.184Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.185Z: ✅ Query executed successfully, rows: 4
+[STDOUT] 2025-11-22T15:16:34.186Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_report_attachments
+[STDOUT] 2025-11-22T15:16:34.186Z: 🔍 Executing query: SHOW CREATE TABLE `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:16:34.188Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.190Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.191Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_attachments`...
+[STDOUT] 2025-11-22T15:16:34.194Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.195Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.196Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_report_config
+[STDOUT] 2025-11-22T15:16:34.197Z: 🔍 Executing query: SHOW CREATE TABLE `sales_report_config`...
+[STDOUT] 2025-11-22T15:16:34.200Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.202Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.202Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_report_config`...
+[STDOUT] 2025-11-22T15:16:34.205Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.206Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.207Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.208Z:   ├─ Backing up table: sales_reports
+🔍 Executing query: SHOW CREATE TABLE `sales_reports`...
+[STDOUT] 2025-11-22T15:16:34.210Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.211Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.211Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.212Z: 🔍 Executing query: SELECT * FROM `sales_reports`...
+[STDOUT] 2025-11-22T15:16:34.217Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.219Z: ✅ Query executed successfully, rows: 5
+[STDOUT] 2025-11-22T15:16:34.219Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_reps
+[STDOUT] 2025-11-22T15:16:34.220Z: 🔍 Executing query: SHOW CREATE TABLE `sales_reps`...
+[STDOUT] 2025-11-22T15:16:34.226Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.226Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_reps`...
+[STDOUT] 2025-11-22T15:16:34.231Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.233Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:34.234Z: 🔄 Database connection closed
+  ├─ Backing up table: sales_targets
+🔍 Executing query: SHOW CREATE TABLE `sales_targets`...
+[STDOUT] 2025-11-22T15:16:34.240Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.241Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.242Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.242Z: 🔍 Executing query: SELECT * FROM `sales_targets`...
+[STDOUT] 2025-11-22T15:16:34.245Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.247Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.247Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:34.250Z:   ├─ Backing up table: sales_transactions
+🔍 Executing query: SHOW CREATE TABLE `sales_transactions`...
+[STDOUT] 2025-11-22T15:16:34.252Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.253Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:34.254Z: 🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sales_transactions`...
+[STDOUT] 2025-11-22T15:16:34.257Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.321Z: ✅ Query executed successfully, rows: 0
+[STDOUT] 2025-11-22T15:16:34.335Z: 🔄 Database connection closed
+  ├─ Backing up table: saved_carts
+🔍 Executing query: SHOW CREATE TABLE `saved_carts`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `saved_carts`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: sessions
+🔍 Executing query: SHOW CREATE TABLE `sessions`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `sessions`...
+✅ Created database connection
+✅ Query executed successfully, rows: 24
+🔄 Database connection closed
+  ├─ Backing up table: shopping_lists
+🔍 Executing query: SHOW CREATE TABLE `shopping_lists`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `shopping_lists`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: suggestion_categories
+🔍 Executing query: SHOW CREATE TABLE `suggestion_categories`...
+[STDOUT] 2025-11-22T15:16:34.390Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestion_categories`...
+✅ Created database connection
+✅ Query executed successfully, rows: 6
+🔄 Database connection closed
+  ├─ Backing up table: suggestions
+🔍 Executing query: SHOW CREATE TABLE `suggestions`...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:34.404Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `suggestions`...
+✅ Created database connection
+✅ Query executed successfully, rows: 2
+🔄 Database connection closed
+  ├─ Backing up table: user_companies
+🔍 Executing query: SHOW CREATE TABLE `user_companies`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `user_companies`...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+  ├─ Backing up table: users
+🔍 Executing query: SHOW CREATE TABLE `users`...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: SELECT * FROM `users`...
+✅ Created database connection
+✅ Query executed successfully, rows: 9
+🔄 Database connection closed
+✅ Database backup completed: wholesale_db_backup_2025-11-22_18-16-33.sql (130.81 KB)
+🗑️ Deleted old backup from project: wholesale_db_backup_2025-11-22_18-15-59.sql
+🔍 Executing query: SELECT backup_folder FROM backup_clients WHERE is_active = 1 LIMIT 1...
+✅ Created database connection
+✅ Query executed successfully, rows: 0
+🔄 Database connection closed
+⚠️ No active local sync client configured
+🔍 Executing query: SELECT email, password, folder_path FROM cloud_backup_config WHERE provider = ? AND is_active = 1 LI...
+[STDOUT] 2025-11-22T15:16:34.405Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔄 Connecting to MEGA cloud storage...
+[STDOUT] 2025-11-22T15:16:36.293Z:  ○ Compiling /api/admin/sales/reps ...
+[STDOUT] 2025-11-22T15:16:38.852Z: ✅ Successfully connected to MEGA cloud storage
+[STDOUT] 2025-11-22T15:16:38.852Z: 📂 Account: aniirasystems@gmail.com
+[STDOUT] 2025-11-22T15:16:38.853Z: 📁 Target folder: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:38.854Z: 📤 Uploading wholesale_db_backup_2025-11-22_18-16-33.sql (130.81 KB) to MEGA...
+[STDOUT] 2025-11-22T15:16:38.855Z: 📂 Target folder path: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:38.857Z: 📁 Ensuring folder path: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:38.858Z: ✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+📁 Backup folder ready, starting upload...
+[STDOUT] 2025-11-22T15:16:40.151Z:  ✓ Compiled /api/admin/sales/reps in 5.1s (1197 modules)
+[STDOUT] 2025-11-22T15:16:40.253Z: 🔍 Executing query: 
+      SELECT 
+        sr.*,
+        u.email,
+        u.full_name,
+        u.phone,
+        SUBSTRIN...
+[STDOUT] 2025-11-22T15:16:40.281Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:40.289Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:40.289Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:40.292Z:  GET /api/admin/sales/reps?page=1&limit=20 200 in 5235ms
+[STDOUT] 2025-11-22T15:16:40.378Z: 🔍 Executing query: 
+      SELECT 
+        sr.*,
+        u.email,
+        u.full_name,
+        u.phone,
+        SUBSTRIN...
+[STDOUT] 2025-11-22T15:16:40.387Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:40.390Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:40.390Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:40.393Z:  GET /api/admin/sales/reps?page=1&limit=20 200 in 97ms
+[STDOUT] 2025-11-22T15:16:40.480Z: ✅ Successfully uploaded wholesale_db_backup_2025-11-22_18-16-33.sql to MEGA
+[STDOUT] 2025-11-22T15:16:40.480Z: 📍 Location: /B2B_Backups/wholesale_db_backup_2025-11-22_18-16-33.sql
+[STDOUT] 2025-11-22T15:16:40.481Z: ✅ Backup uploaded to MEGA: wholesale_db_backup_2025-11-22_18-16-33.sql
+[STDOUT] 2025-11-22T15:16:40.489Z: 📁 Ensuring folder path: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:40.491Z: ✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+📁 Ensuring folder path: /B2B_Backups
+✓ Found existing folder: B2B_Backups
+✅ Folder path ready: /B2B_Backups
+[STDOUT] 2025-11-22T15:16:40.869Z:  ○ Compiling /api/admin/sales/analytics ...
+[STDOUT] 2025-11-22T15:16:40.936Z:  ✓ Compiled /api/admin/sales/analytics in 572ms (1199 modules)
+[STDOUT] 2025-11-22T15:16:41.031Z: 🔍 Executing query: 
+      SELECT 
+        sr.id as rep_id,
+        sr.user_id,
+        sr.region_id,
+        sr.commiss...
+[STDOUT] 2025-11-22T15:16:41.045Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.048Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:41.054Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE 
+              WHEN MONTH(o.created_at) = MONTH(CURR...
+[STDOUT] 2025-11-22T15:16:41.056Z: 🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE 
+              WHEN MONTH(o.created_at) = MONTH(CURR...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.056Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.057Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.058Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE WHEN period_type = 'monthly' THEN target_amount ELSE...
+[STDOUT] 2025-11-22T15:16:41.059Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.060Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE WHEN period_type = 'monthly' THEN target_amount ELSE...
+[STDOUT] 2025-11-22T15:16:41.062Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.062Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.064Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.072Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT COUNT(*) as total_companies
+          FROM companies
+          WHERE sales_rep_id ...
+[STDOUT] 2025-11-22T15:16:41.075Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: 
+          SELECT COUNT(*) as total_companies
+          FROM companies
+          WHERE sales_rep_id ...
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:41.075Z: ✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:41.078Z:  GET /api/admin/sales/analytics 200 in 758ms
+[STDOUT] 2025-11-22T15:16:41.130Z: 🔍 Executing query: 
+      SELECT 
+        sr.id as rep_id,
+        sr.user_id,
+        sr.region_id,
+        sr.commiss...
+[STDOUT] 2025-11-22T15:16:41.138Z: ✅ Created database connection
+✅ Query executed successfully, rows: 2
+🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE 
+              WHEN MONTH(o.created_at) = MONTH(CURR...
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE 
+              WHEN MONTH(o.created_at) = MONTH(CURR...
+[STDOUT] 2025-11-22T15:16:41.140Z: ✅ Created database connection
+✅ Created database connection
+✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE WHEN period_type = 'monthly' THEN target_amount ELSE...
+[STDOUT] 2025-11-22T15:16:41.141Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.143Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT
+            COALESCE(SUM(CASE WHEN period_type = 'monthly' THEN target_amount ELSE...
+[STDOUT] 2025-11-22T15:16:41.144Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.145Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.146Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT COUNT(*) as total_companies
+          FROM companies
+          WHERE sales_rep_id ...
+[STDOUT] 2025-11-22T15:16:41.147Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.152Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.154Z: 🔄 Database connection closed
+🔍 Executing query: 
+          SELECT COUNT(*) as total_companies
+          FROM companies
+          WHERE sales_rep_id ...
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.154Z: ✅ Query executed successfully, rows: 1
+🔄 Database connection closed
+✅ Created database connection
+[STDOUT] 2025-11-22T15:16:41.155Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:41.156Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:41.158Z:  GET /api/admin/sales/analytics 200 in 78ms
+[STDOUT] 2025-11-22T15:16:43.043Z: 🗑️ Deleted old backup: wholesale_db_backup_2025-11-22_18-15-59.sql
+[STDOUT] 2025-11-22T15:16:43.237Z:  ○ Compiling /api/admin/regions ...
+[STDOUT] 2025-11-22T15:16:43.258Z:  ✓ Compiled /api/admin/regions in 534ms (1201 modules)
+[STDOUT] 2025-11-22T15:16:43.355Z: 🔍 Executing query: SELECT * FROM regions ORDER BY name ASC...
+[STDOUT] 2025-11-22T15:16:43.374Z: 🗑️ Deleted old backup: wholesale_db_backup_2025-11-22_18-15-53.sql
+[STDOUT] 2025-11-22T15:16:43.375Z: 🗑️ Deleted 2 old backup(s) from MEGA to save space
+[STDOUT] 2025-11-22T15:16:43.376Z: 🔍 Executing query: UPDATE backup_logs 
+       SET status = ?, file_name = ?, backup_path = ?, file_size = ?, duration_m...
+[STDOUT] 2025-11-22T15:16:43.404Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:43.408Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:43.410Z: ✅ Query executed successfully, rows: 6
+[STDOUT] 2025-11-22T15:16:43.411Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:43.414Z:  GET /api/admin/regions 200 in 716ms
+[STDOUT] 2025-11-22T15:16:43.429Z: ✅ Query executed successfully, rows: N/A
+[STDOUT] 2025-11-22T15:16:43.431Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:43.435Z: ✅ ========== AUTOMATIC BACKUP COMPLETED (WITH CLOUD) ==========
+
+✅ Automatic backup started (every 5 minutes)
+✅ Automatic backup restarted (every 5 minutes)
+[STDOUT] 2025-11-22T15:16:43.496Z: 🔍 Executing query: SELECT * FROM regions ORDER BY name ASC...
+[STDOUT] 2025-11-22T15:16:43.504Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:43.506Z: ✅ Query executed successfully, rows: 6
+🔄 Database connection closed
+ GET /api/admin/regions 200 in 82ms
+[STDOUT] 2025-11-22T15:16:47.011Z: 🔍 Executing query: SELECT * FROM company_settings WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:16:47.013Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:47.015Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:47.018Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:47.019Z:  GET /api/admin/company-settings 200 in 57ms
+[STDOUT] 2025-11-22T15:16:47.068Z: 🔍 Executing query: SELECT * FROM company_settings WHERE id = 1 LIMIT 1...
+[STDOUT] 2025-11-22T15:16:47.070Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:47.071Z: ✅ Query executed successfully, rows: 1
+[STDOUT] 2025-11-22T15:16:47.071Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:47.073Z:  GET /api/admin/company-settings 200 in 50ms
+[STDOUT] 2025-11-22T15:16:49.967Z:  ✓ Compiled /api/admin/orders in 490ms (1203 modules)
+[STDOUT] 2025-11-22T15:16:50.051Z: 🔍 Executing query: 
+      SELECT 
+        o.id,
+        o.order_number,
+        o.user_id,
+        o.status,
+        o....
+[STDOUT] 2025-11-22T15:16:50.063Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:50.066Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:50.066Z: 🔄 Database connection closed
+[STDOUT] 2025-11-22T15:16:50.066Z: Returning 2 orders from database
+[STDOUT] 2025-11-22T15:16:50.070Z:  GET /api/admin/orders 200 in 618ms
+[STDOUT] 2025-11-22T15:16:50.116Z: 🔍 Executing query: 
+      SELECT 
+        o.id,
+        o.order_number,
+        o.user_id,
+        o.status,
+        o....
+[STDOUT] 2025-11-22T15:16:50.118Z: ✅ Created database connection
+[STDOUT] 2025-11-22T15:16:50.119Z: ✅ Query executed successfully, rows: 2
+[STDOUT] 2025-11-22T15:16:50.119Z: 🔄 Database connection closed
+Returning 2 orders from database
+[STDOUT] 2025-11-22T15:16:50.121Z:  GET /api/admin/orders 200 in 51ms

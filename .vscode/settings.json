@@ -1,0 +1,18 @@
+{
+  "task.autoDetect": "on",
+  "npm.enableRunFromFolder": true,
+  "terminal.integrated.automationProfile.windows": {
+    "path": "powershell.exe"
+  },
+  "workbench.action.terminal.runSelectedText": true,
+  "task.runOnFolderOpen": true,
+  "workbench.startupEditor": "none",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/.vscode/dev-server.pid": true
+  }
+}

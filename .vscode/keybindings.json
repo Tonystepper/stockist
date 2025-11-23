@@ -1,0 +1,20 @@
+[
+  {
+    "key": "ctrl+shift+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Auto Start Dev Server",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "ctrl+shift+q",
+    "command": "workbench.action.tasks.runTask", 
+    "args": "Stop Dev Server",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "ctrl+shift+r",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Restart Dev Server",
+    "when": "!terminalFocus"
+  }
+]

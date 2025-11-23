@@ -1,0 +1,99 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Auto Start Dev Server",
+			"type": "shell",
+			"command": "node",
+			"args": ["server-lifecycle.js", "start"],
+			"isBackground": true,
+			"presentation": {
+				"echo": true,
+				"reveal": "silent",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": false,
+				"clear": false
+			},
+			"problemMatcher": [
+				{
+					"pattern": [
+						{
+							"regexp": ".",
+							"file": 1,
+							"location": 2,
+							"message": 3
+						}
+					],
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": ".*Starting development server.*",
+						"endsPattern": ".*Development server started.*|.*already running.*"
+					}
+				}
+			],
+			"group": "build",
+			"runOptions": {
+				"runOn": "folderOpen"
+			}
+		},
+		{
+			"label": "Stop Dev Server",
+			"type": "shell",
+			"command": "node",
+			"args": ["server-lifecycle.js", "stop"],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "silent",
+				"focus": false,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Restart Dev Server",
+			"type": "shell",
+			"command": "node",
+			"args": ["server-lifecycle.js", "restart"],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Manual Dev Server",
+			"type": "shell",
+			"command": "npm run dev",
+			"isBackground": true,
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new",
+				"showReuseMessage": true,
+				"clear": false
+			},
+			"problemMatcher": [
+				{
+					"pattern": [
+						{
+							"regexp": ".",
+							"file": 1,
+							"location": 2,
+							"message": 3
+						}
+					],
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": ".*Local:.*",
+						"endsPattern": ".*Ready in.*"
+					}
+				}
+			],
+			"group": "build"
+		}
+	]
+}

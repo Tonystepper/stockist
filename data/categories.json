@@ -1,0 +1,57 @@
+{
+  "categories": [
+    {
+      "id": "3",
+      "name": "Herbicide",
+      "description": "Various accessories and add-ons",
+      "slug": "herbicide",
+      "isActive": true,
+      "sortOrder": 0,
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2025-10-15T16:01:37.872Z",
+      "parentId": ""
+    },
+    {
+      "id": "4",
+      "name": "Home & Garden",
+      "description": "Home improvement and garden supplies",
+      "slug": "home-garden",
+      "isActive": true,
+      "sortOrder": 4,
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "name": "Insecticides",
+      "description": "",
+      "slug": "insecticides",
+      "isActive": true,
+      "sortOrder": 1,
+      "id": "5",
+      "createdAt": "2025-10-15T15:48:21.434Z",
+      "updatedAt": "2025-10-15T15:48:21.434Z"
+    },
+    {
+      "name": "Fungicide",
+      "description": "",
+      "slug": "fungicide",
+      "isActive": true,
+      "sortOrder": 1,
+      "id": "9",
+      "createdAt": "2025-10-15T16:01:01.236Z",
+      "updatedAt": "2025-10-15T16:01:01.236Z"
+    },
+    {
+      "name": "Foliar fertilizer",
+      "description": "processed manure",
+      "slug": "foliar-fertilizer",
+      "isActive": true,
+      "sortOrder": 1,
+      "id": "12",
+      "createdAt": "2025-10-23T22:26:16.859Z",
+      "updatedAt": "2025-10-23T22:26:16.859Z"
+    }
+  ],
+  "nextId": 13,
+  "lastUpdated": "2025-10-23T22:26:16.859Z"
+}
